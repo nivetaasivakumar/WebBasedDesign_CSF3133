@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CGPA Calculator</title>
+</head>
+<body>
+
+    <button type="button" onclick="calculateCGPA()">Calculate CGPA</button>
+    <div id="result"></div>
+
+    <script>
+        function calculateCGPA() {
+            var studentName = prompt("Enter Student Name:");
+            var numCourses = parseInt(prompt("How many courses?"), 10);
+
+            if (isNaN(numCourses) || numCourses <= 0) {
+                alert("Please enter a valid number of courses.");
+                return;
+            }
+
+            var courses = [];
+
+            for (var i = 0; i < numCourses; i++) {
+                var credit = parseFloat(prompt("Enter credit hours for Course " + (i + 1) + ":"));
+                var grade = parseFloat(prompt("Enter grade points for Course " + (i + 1) + ":"));
+
+                if (isNaN(credit) || isNaN(grade) || credit <= 0) {
+                    alert("Invalid input for Course " + (i + 1) + ". Please try again.");
+                    return;
+                }
+
+                courses.push({
+                    creditHours: credit,
+                    gradePoints: grade
+                });
+            }
+
+            var totalCreditHours = 0;
+            var totalGradePoints = 0;
+
+            for (var j = 0; j < courses.length; j++) {
+                totalCreditHours = totalCreditHours + courses[j].creditHours;
+                totalGradePoints = totalGradePoints + (courses[j].creditHours * courses[j].gradePoints);
+            }
+
+            var cgpa = totalGradePoints / totalCreditHours;
+            var academicStatus = "";
+
+            if (cgpa >= 3.50) {
+                academicStatus = "Good";
+            } else if (cgpa >= 2.00) {
+                academicStatus = "Pass";
+            } else {
+                academicStatus = "Invalid";
+            }
+
+            document.getElementById("result").innerHTML =
+                "Student Name: " + studentName + "<br>" +
+                "Total Credit Hours: " + totalCreditHours + "<br>" +
+                "Total Grade Points: " + totalGradePoints.toFixed(2) + "<br>" +
+                "CGPA: " + cgpa.toFixed(2) + "<br>" +
+                "Academic Status: " + academicStatus;
+
+            var again = confirm("Do you want to calculate again?");
+            if (again) {
+                calculateCGPA();
+            }
+        }
+    </script>
+
+</body>
+</html>
